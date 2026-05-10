@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cycling Hub Pro | 2026</title>
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --bg: #0f0f0f;
+            --card: #1a1a1a;
+            --text: #eeeeee;
+            --border: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 40vh;
+            background: linear-gradient(rgba(0,0,0,0.8), var(--bg)), 
+                        url('https://images.unsplash.com/photo-1511994298241-608e28f14f66?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .hero h1 { font-size: 3.5rem; color: var(--primary); margin: 0; font-weight: 800; letter-spacing: -1px; }
+
+        /* --- Nav --- */
+        nav {
+            position: sticky; top: 0; background: rgba(15, 15, 15, 0.98);
+            padding: 15px; display: flex; justify-content: center; gap: 10px;
+            z-index: 1000; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: transparent; color: #999; border: 1px solid transparent;
+            padding: 10px 22px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: var(--transition);
+        }
+        .nav-btn.active, .nav-btn:hover { color: var(--primary); border-bottom: 2px solid var(--primary); border-radius: 0; }
+
+        /* --- Container --- */
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; min-height: 70vh; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }
+
+        h2 { font-size: 2rem; color: var(--primary); margin-bottom: 30px; border-bottom: 1px solid #222; padding-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: var(--card); padding: 25px; border-radius: 12px; border: 1px solid var(--border); }
+
+        /* --- History --- */
+        .history-timeline { position: relative; padding-left: 20px; }
+        .history-timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .history-entry { position: relative; margin-bottom: 40px; padding-left: 20px; }
+        .history-entry::before { content: ''; position: absolute; left: -26px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); border: 3px solid var(--bg); }
+        .history-entry h3 { color: var(--primary); margin: 0 0 10px 0; font-size: 1.4rem; }
+
+        /* --- Skills --- */
+        .skill-card { background: #151515; border: 1px solid var(--border); border-radius: 12px; padding: 20px; position: relative; }
+        .skill-lvl { position: absolute; top: 15px; right: 15px; font-size: 0.7rem; font-weight: 700; color: var(--primary); opacity: 0.6; }
+        .skill-card h4 { margin: 0 0 10px 0; color: #fff; }
+
+        /* --- Tools --- */
+        .calc-input { background: #222; border: 1px solid var(--border); color: var(--primary); padding: 12px; font-size: 1.5rem; width: 100%; border-radius: 8px; text-align: center; margin: 15px 0; outline: none; }
+        .calc-input:focus { border-color: var(--primary); }
+        .res-box { display: flex; justify-content: space-around; margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border); }
+        .res-val { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+        .res-label { font-size: 0.7rem; color: #666; text-transform: uppercase; }
+
+        /* --- Quiz --- */
+        .quiz-opt { display: block; width: 100%; padding: 14px; margin: 10px 0; background: #222; border: 1px solid var(--border); color: #fff; border-radius: 8px; cursor: pointer; text-align: left; transition: 0.2s; }
+        .quiz-opt:hover { border-color: var(--primary); background: #2a2a2a; }
+
+        footer { text-align: center; padding: 60px; color: #444; font-size: 0.8rem; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>CYCLING HUB</h1>
+    </section>
+
+    <nav id="navbar">
+        <button class="nav-btn active" onclick="openTab('history')">Түүх</button>
+        <button class="nav-btn" onclick="openTab('types')">Төрөл</button>
+        <button class="nav-btn" onclick="openTab('tricks')">Ур чадвар</button>
+        <button class="nav-btn" onclick="openTab('tools')">Тооцоолуур</button>
+        <button class="nav-btn" onclick="openTab('quiz')">Quiz</button>
+    </nav>
+
+    <div class="container">
+        
+        <!-- HISTORY -->
+        <section id="history" class="tab-content active">
+            <h2>📜 Дугуйн хөгжлийн товчоон</h2>
+            <div class="history-timeline">
+                <div class="history-entry">
+                    <h3>1817: Модон "Гүйгч" машин</h3>
+                    <p>Германы Барон Карл фон Дрез анхны жолооддог хоёр дугуйтай төхөөрөмжийг бүтээжээ. Энэ нь дөрөөгүй байсан бөгөөд хүн хөлөөрөө газраас түлхэж хурдалдаг байв.</p>
+                </div>
+                <div class="history-entry">
+                    <h3>1860-1870: Boneshakers & Penny Farthings</h3>
+                    <p>Урд дугуйндаа дөрөөтэй дугуйнууд гарч ирсэн. "Penny Farthing" загвар нь урд дугуй нь маш том тул хурдтай боловч унахад маш аюултай байлаа.</p>
+                </div>
+                <div class="history-entry">
+                    <h3>1885: Аюулгүй дугуйн эрин</h3>
+                    <p>Жон Кемп Старли "Rover Safety Bicycle"-ийг танилцуулснаар орчин үеийн дугуйн үндэс тавигдав. Хоёр дугуй нь ижил хэмжээтэй, гинжин дамжуулагчтай болсон юм.</p>
+                </div>
+                <div class="history-entry">
+                    <h3>1970-1980: Уулын дугуй (MTB) үүсэл</h3>
+                    <p>АНУ-ын Калифорнид залуус хуучин дугуйнуудаа сайжруулан бартаат замаар уралдаж эхэлснээр MTB салбар бие даан хөгжиж эхэлсэн түүхтэй.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TYPES -->
+        <section id="types" class="tab-content">
+            <h2>🚲 Дугуйн ангилал</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Enduro / Trail</h3>
+                    <p>Уруудахад хамгийн таатай боловч өгсөх чадвараа алдаагүй төрөл. 150-170мм амортизатортой. Таны Marin Alpine Trail 1 энд багтана.</p>
+                </div>
+                <div class="card">
+                    <h3>Downhill (DH)</h3>
+                    <p>Зөвхөн уруудах зориулалттай. 200мм-ээс дээш амортизатортой, маш эгц бартаанд зориулагдсан.</p>
+                </div>
+                <div class="card">
+                    <h3>Cross-Country (XC)</h3>
+                    <p>Хурд болон өгсөхөд зориулсан хөнгөн дугуй. Бага аялалтай амортизатортой.</p>
+                </div>
+                <div class="card">
+                    <h3>Gravel Bike</h3>
+                    <p>Засмал болон шороон замын эрлийз. Холын зайд хурдтай аялахад тохиромжтой.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS & TRICKS (10 ITEMS) -->
+        <section id="tricks" class="tab-content">
+            <h2>🔥 Заавал эзэмших 10 техник</h2>
+            <div class="grid">
+                <div class="skill-card"><span class="skill-lvl">Lv.1</span><h4>Track Stand</h4><p>Нэг байрандаа зогсож тэнцвэрээ барих.</p></div>
+                <div class="skill-card"><span class="skill-lvl">Lv.2</span><h4>Front Wheel Lift</h4><p>Саад давахын тулд урд дугуйгаа өргөх.</p></div>
+                <div class="skill-card"><span class="skill-lvl">Lv.2</span><h4>One-Handed Riding</h4><p>Нэг гараараа жолоогоо барьж сурах.</p></div>
+                <div class="skill-card"><span class="skill-lvl">Lv.3</span><h4>Bunny Hop</h4><p>Хоёр дугуйгаа зэрэг газраас хөндийрүүлэх.</p></div>
+                <div class="skill-card"><span class="skill-lvl">Lv.3</span><h4>Manual</h4><p>Дөрөөлөхгүйгээр хойд дугуйн дээрээ явах.</p></div>
+                <div class="skill-card"><span class="skill-lvl">Lv.4</span><h4>Stoppie</h4><p>Урд тоормосоор хойд дугуйгаа өргөх.</p></div>
+                <div class="skill-card"><span class="skill-lvl">Lv.4</span><h4>Cornering</h4><p>Эргэлт дээр дугуйгаа зөв хэвтүүлж сурах.</p></div>
+                <div class="skill-card"><span class="skill-lvl">Lv.5</span><h4>Drop Technique</h4><p>Өндөр хэмжээнээс доош үсрэх арга.</p></div>
+                <div class="skill-card"><span class="skill-lvl">Lv.5</span><h4>Wheelie</h4><p>Дөрөөлж хойд дугуйн дээрээ явах.</p></div>
+                <div class="skill-card"><span class="skill-lvl">Lv.MAX</span><h4>Backflip</h4><p>Агаарт бүтэн арагшаа эргэх мэргэжлийн трик.</p></div>
+            </div>
+        </section>
+
+        <!-- TOOLS -->
+        <section id="tools" class="tab-content">
+            <h2>🔧 Ухаалаг тооцоолуур</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Дугуйн хий (PSI)</h3>
+                    <input type="number" id="wTire" class="calc-input" value="70" oninput="calculateAll()">
+                    <div class="res-box">
+                        <div><span class="res-label">Урд</span><br><span id="tFront" class="res-val">22</span></div>
+                        <div><span class="res-label">Хойд</span><br><span id="tRear" class="res-val">25</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Амортизатор (PSI)</h3>
+                    <input type="number" id="wShock" class="calc-input" value="70" oninput="calculateAll()">
+                    <div class="res-box">
+                        <div><span class="res-label">Fork</span><br><span id="forkPSI" class="res-val">75</span></div>
+                        <div><span class="res-label">Shock</span><br><span id="shockPSI" class="res-val">160</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz" class="tab-content">
+            <h2>🧠 Мэдлэгийн сорил</h2>
+            <div class="card" id="q-area" style="text-align: center; padding: 40px;">
+                <button class="nav-btn" style="border: 1px solid var(--primary); color: var(--primary);" onclick="startQuiz()">Асуултуудыг эхлэх</button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer><p>© 2026 Cycling Hub | Dark Professional Edition</p></footer>
+
+    <script>
+        function openTab(tabName) {
+            const contents = document.getElementsByClassName("tab-content");
+            const btns = document.getElementsByClassName("nav-btn");
+            for (let c of contents) c.classList.remove("active");
+            for (let b of btns) b.classList.remove("active");
+            document.getElementById(tabName).classList.add("active");
+            event.currentTarget.classList.add("active");
+        }
+
+        function calculateAll() {
+            let wT = document.getElementById('wTire').value || 0;
+            document.getElementById('tFront').innerText = Math.round(wT * 0.32);
+            document.getElementById('tRear').innerText = Math.round(wT * 0.36);
+
+            let wS = document.getElementById('wShock').value || 0;
+            document.getElementById('forkPSI').innerText = Math.round(wS * 1.1);
+            document.getElementById('shockPSI').innerText = Math.round(wS * 2.3);
+        }
+        calculateAll();
+
+        const questions = [
+            { q: "Marin Alpine Trail 1 ямар ангилалд багтдаг вэ?", opt: ["Cross-Country", "Enduro", "Road Bike"], correct: 1 },
+            { q: "Агаарт байхдаа жолоогоо 360 градус эргүүлэхийг юу гэдэг вэ?", opt: ["Tailwhip", "Barspin", "Manual"], correct: 1 },
+            { q: "Дугуйн түүхэнд хамгийн анхны 'Safety Bike' хэзээ гарсан бэ?", opt: ["1817 он", "1885 он", "1970 он"], correct: 1 }
+        ];
+        let currentQ = 0, score = 0;
+
+        function startQuiz() {
+            currentQ = 0; score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQ];
+            let html = `<p style='font-size: 1.2rem; margin-bottom: 25px;'>${q.q}</p>`;
+            q.opt.forEach((o, i) => html += `<button class="quiz-opt" onclick="checkAns(${i})">${o}</button>`);
+            document.getElementById('q-area').innerHTML = html;
+        }
+
+        function checkAns(i) {
+            if(i === questions[currentQ].correct) score++;
+            currentQ++;
+            if(currentQ < questions.length) showQuestion();
+            else document.getElementById('q-area').innerHTML = `<h3>Таны оноо: ${score}/${questions.length}</h3><button class="nav-btn" onclick="startQuiz()">Дахин эхлэх</button>`;
+        }
+    </script>
+</body>
+</html>
